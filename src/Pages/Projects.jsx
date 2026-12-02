@@ -113,20 +113,28 @@ const Projects = () => {
     {
       title: "DearScene",
       image: "/dearscene-preview.png",
+      github: "https://github.com/Nstrange18/dearscene",
+      live: "https://dearscene.pages.dev/",
+      caseStudy: {
+        role: "Sole developer / Full-stack development",
+        problem: "People need a way to turn photos, videos and personal messages into a story they can share for a celebration or milestone.",
+        solution: "Built a template gallery, scene editor, saved drafts, creator accounts and published stories that open through shareable links.",
+        decision: "Used React and TypeScript for the editor, browser storage for device drafts, and Supabase for accounts and persistent stories. Unlisted publishing shares the finished presentation without exposing the editing workspace.",
+      },
       description:
-        "A celebration story builder in development, with customisable templates, photo and video editing, saved drafts, creator accounts, and shareable stories.",
+        "A celebration story builder with customisable templates, photo and video editing, saved drafts, creator accounts, and shareable stories.",
       tech: ["React", "TypeScript", "Tailwind", "Supabase", "Cloudinary"],
       category: "Full-Stack",
-      status: "Pending",
+      status: "Completed",
     },
   ];
 
   const filters = ["All", "Full-Stack", "Front-End", "Completed", "Pending"];
 
-  const featuredProjects = ["CampusAid", "VowLink", "HostelAssess"].map(
+  const featuredProjects = ["CampusAid", "VowLink", "DearScene"].map(
     (title) => projectData.find((project) => project.title === title)
   );
-  const otherProjects = projectData.filter((project) => !project.caseStudy);
+  const otherProjects = projectData.filter((project) => !featuredProjects.includes(project));
   const filteredProjects = otherProjects.filter((project) =>
     activeFilter === "All" || project.category === activeFilter || project.status === activeFilter
   );
