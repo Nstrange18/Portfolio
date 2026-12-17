@@ -1,19 +1,52 @@
 @import "tailwindcss";
 
+/* Semantic foundations: keep future branding changes in one place. */
+@theme {
+  --color-background: #0b1220;
+  --color-surface: #142033;
+  --color-elevated: #1b2b42;
+  --color-foreground: #f4f7fb;
+  --color-muted: #abb9cb;
+  --color-border: #304158;
+  --color-accent: #8cdeef;
+  --color-accent-strong: #1768ae;
+  --color-accent-hover: #2179c2;
+  --color-success: #6ee7b7;
+  --color-warning: #fdba74;
+  --color-error: #fda4af;
+  --color-focus: #8cdeef;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --text-body: 1rem;
+  --text-body--line-height: 1.75;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --spacing-control: 2.75rem;
+  --spacing-section: 5rem;
+}
+
+:root {
+  --focus-width: 2px;
+  --focus-offset: 4px;
+  --space-inline: 1.25rem;
+  --space-content: 1.5rem;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  background: #0b0b10;
+  background: var(--color-background);
 }
 
-body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-foreground); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 :where(a, button, summary, input, textarea):focus-visible {
-  outline: 2px solid #93c5fd;
-  outline-offset: 4px;
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
 }
+.image-fallback { display: flex; align-items: center; justify-content: center; min-height: 7rem; padding: var(--space-inline); background: var(--color-surface); color: var(--color-muted); font-size: 0.875rem; text-align: center; }
+section:focus { outline: none; }
 summary::-webkit-details-marker { display: none; }
 .skip-link {
   position: fixed;
@@ -21,9 +54,9 @@ summary::-webkit-details-marker { display: none; }
   left: 1rem;
   z-index: 100;
   transform: translateY(-200%);
-  border-radius: 0.5rem;
-  background: white;
-  color: #0b0b10;
+  border-radius: var(--radius-control);
+  background: var(--color-foreground);
+  color: var(--color-background);
   padding: 0.75rem 1rem;
 }
 .skip-link:focus { transform: translateY(0); }
