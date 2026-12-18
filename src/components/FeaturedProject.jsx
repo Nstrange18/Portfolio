@@ -19,6 +19,6 @@ export default function FeaturedProject({project}) {
         {project.releaseNote&&<p className="release-note">{project.releaseNote}</p>}
       </div>
     </div>
-    <ProjectCaseStudy title={project.title} caseStudy={project.caseStudy} />
+    <ProjectCaseStudy title={project.title} caseStudy={project.caseStudy} audience={project.audience} role={project.role} />
   </article>;
 }

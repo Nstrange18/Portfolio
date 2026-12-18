@@ -44,4 +44,12 @@ Strange Codes is Allen Nwuba's personal freelance brand. The current wordmark is
 
 `Icon` wraps the existing Iconify renderer with the nine official Tabler drawings bundled in `src/data/tabler-icons.json`; production icons require no external API request. Add any future icon to that local registry. The upstream MIT license is preserved in `public/licenses/tabler-icons-LICENSE.txt`.
 
-Start a project actions link to the existing contact section. The enquiry system, services, pricing, process and FAQ are reserved for subsequent phases. No new backend, authentication, analytics or hosting integration is included. The static Vite output remains portable; future Cloudflare Pages hosting is a candidate, with no platform resources or subdomain configured.
+Start a project actions link to the contact section. Phase 4 adds services, quotations, workflow and structured enquiries as documented below. FAQ content remains outside the current implementation. No new backend, authentication, analytics or hosting integration is included. The static Vite output remains portable; future Cloudflare Pages hosting is a candidate, with no platform resources or subdomain configured.
+
+## Phase 4 services and enquiry flow
+
+`Services`, `Pricing` and `Process` extend the approved brand without changing the existing hero, professional history or CV artifact. Six service records and three quotation packages live in `src/data/services.js`. NGN and USD amounts are intentionally null until approved. Numeric starting prices are supported by the shared formatter. See `docs/phase-4-pricing-proposal.md` for a review-only proposal; it is not imported into the website.
+
+Service/pricing links use `EnquiryLink` and shared App state to preselect the contact service while keeping the normal `#contact` anchor. The form retains the existing public Formspree endpoint, adds accessible validation, persistent feedback, duplicate-request prevention, a 20-second timeout, rate-limit messaging and the supported `_gotcha` honeypot. It never claims inbox delivery from HTTP acceptance. Routine QA intercepts all submissions; live delivery and account-level spam settings remain unverified.
+
+The site deliberately retains its approved dark navy presentation under both OS color preferences; there is no light-theme toggle. Static Vite output remains suitable for a later Cloudflare Pages evaluation. The current public portfolio remains https://strange-codes.vercel.app. Phase 5, hosting migration and release actions require separate approval.

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import ActionLink from "./ActionLink";
 
-const links = [{href:"#projects",label:"Work"},{href:"#about",label:"About"},{href:"#experience",label:"Experience"},{href:"#contact",label:"Contact"}];
+const links = [{href:"#services",label:"Services"},{href:"#projects",label:"Work"},{href:"#pricing",label:"Pricing"},{href:"#about",label:"About"},{href:"#experience",label:"Experience"},{href:"#contact",label:"Contact"}];
 
 export default function Navbar() {
   const [open,setOpen]=useState(false);

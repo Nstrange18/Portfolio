@@ -7,7 +7,11 @@ export const projects = [
       "role": "Full-stack development",
       "problem": "Students with disabilities need a way to request support while keeping eligibility documents private.",
       "solution": "Built request submission, administrator verification, approved public campaigns and contribution records for students, administrators and donors.",
-      "decision": "Kept authorization, eligibility checks and private-file access in the FastAPI backend, with PostgreSQL and SQLAlchemy for relational data. Contributions record external payments rather than executing transfers."
+      "decision": "Kept authorization, eligibility checks and private-file access in the FastAPI backend, with PostgreSQL and SQLAlchemy for relational data. Contributions record external payments rather than executing transfers.",
+      "responsibilities": "Full-stack development across the React interface, FastAPI endpoints, relational data model and student, donor and administrator workflows.",
+      "functionality": "Private support requests, administrator verification, approved campaigns, contribution records and role-based access to protected documents.",
+      "lessons": "Sensitive documents need different access rules from public campaign content. Keeping publication and financial calculations in the backend provides a clear authority boundary; a contribution record must not be presented as verified bank settlement.",
+      "outcomes": "A completed academic application with a public frontend demo and repository-documented verification and contribution workflows. No fundraising totals, adoption figures or live payment-settlement results are claimed."
     },
     "status": "Completed",
     "image": "/optimized/campus-aid-preview-1354.webp",
@@ -154,7 +158,11 @@ export const projects = [
       "role": "Full-stack development",
       "problem": "Couples need to coordinate invitations, guest responses and seating without scattering the work across separate tools.",
       "solution": "Built invitation design, guest management, RSVP tracking, seating and check-in workflows. Provider-dependent integrations continue to evolve.",
-      "decision": "Used a React interface with an Express API and MongoDB. Transaction-backed event creation keeps related records consistent when setting up an event."
+      "decision": "Used a React interface with an Express API and MongoDB. Transaction-backed event creation keeps related records consistent when setting up an event.",
+      "responsibilities": "Full-stack development across the invitation interface, guest and RSVP workflows, backend APIs and event data model.",
+      "functionality": "Invitation customization, guest lists, RSVP tracking, seating plans and check-in. Email, WhatsApp and payment features depend on their configured providers.",
+      "lessons": "Event setup creates related records that need to remain consistent. Database transactions address that boundary, while notifications run separately after persistence so a provider failure cannot undo a saved response.",
+      "outcomes": "A publicly deployed wedding-planning product with ongoing development and a linked source repository. Provider setup and delivery must be verified separately; no client results or usage statistics are asserted."
     },
     "description": "A wedding planning application bringing invitations, guest management, RSVP tracking and seating plans into one workspace.",
     "tech": [
@@ -208,7 +216,11 @@ export const projects = [
       "role": "Sole developer / Full-stack development",
       "problem": "People need a way to turn photos, videos and personal messages into a story they can share for a celebration or milestone.",
       "solution": "Built template discovery, scene editing and local drafts, with creator accounts and persistent story management. Hosted media uploads remain gated pending activation review.",
-      "decision": "Used React and TypeScript for the editor, browser storage for device drafts, and Supabase for accounts and story persistence. Unlisted publishing is implemented separately from the gated media-upload pipeline; full production release acceptance remains to be confirmed."
+      "decision": "Used React and TypeScript for the editor, browser storage for device drafts, and Supabase for accounts and story persistence. Unlisted publishing is implemented separately from the gated media-upload pipeline; full production release acceptance remains to be confirmed.",
+      "responsibilities": "Sole developer responsible for template discovery, the scene editor, device-draft handling and integration with creator accounts and persistent stories.",
+      "functionality": "A searchable template gallery, scene editing, local drafts, story viewers, creator accounts and account story management. Hosted uploads are gated in production.",
+      "lessons": "A device draft and an account-owned story have different persistence and access requirements. Separate local storage from authenticated saves, protect ownership checks and handle stale revisions rather than silently overwriting another device's work.",
+      "outcomes": "The core application is completed and publicly deployed. Repository evidence covers accounts, stories and unlisted publishing; this portfolio does not assert that gated media uploads or end-to-end production publishing have passed release acceptance."
     },
     "description": "A storytelling application with a template gallery, scene editor, device drafts and creator accounts.",
     "tech": [
