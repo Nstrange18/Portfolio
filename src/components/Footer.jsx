@@ -1,18 +1,9 @@
-const links = [
-  { href: "https://github.com/Nstrange18", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/nwuba-allen-96941230b/", label: "LinkedIn" },
-];
+import Brand from "./Brand";
+const links=[{href:"https://github.com/Nstrange18",label:"GitHub"},{href:"https://www.linkedin.com/in/nwuba-allen-96941230b/",label:"LinkedIn"}];
 
-export default function Footer() {
-  return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-        <p className="text-sm text-muted">© {new Date().getFullYear()} Allen Nwuba</p>
-        <div className="flex flex-wrap items-center gap-6 text-sm text-foreground/65">
-          {links.map(({ href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-foreground">{label}</a>)}
-          <a href="#home" className="inline-flex min-h-11 items-center hover:text-foreground">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
-  );
+export default function Footer(){
+  return <footer className="site-footer"><div className="section-shell">
+    <div className="footer-main"><div><a href="#home" aria-label="Strange Codes home"><Brand /></a><p className="footer-tagline">Building digital products.</p><p className="footer-identity">The personal freelance brand of Allen Nwuba.</p></div><nav aria-label="Footer navigation"><a href="#projects">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download>Download CV</a></nav></div>
+    <div className="footer-bottom"><p>© {new Date().getFullYear()} Strange Codes · Allen Nwuba</p><div>{links.map(link=><a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}<a href="#home">Back to top</a></div></div>
+  </div></footer>;
 }

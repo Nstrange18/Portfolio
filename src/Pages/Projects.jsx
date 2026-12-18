@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion as Motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { featuredProjects, otherProjects } from "../data/projects";
+import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedProject from "../components/FeaturedProject";
 
@@ -27,22 +28,12 @@ const Projects = () => {
       <div className="pointer-events-none absolute -left-40 bottom-55 h-130 w-130 rounded-full blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="max-w-2xl">
-          <p className="mb-4 text-sm font-medium text-accent">Selected work</p>
-          <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Selected projects, built end to end.
-          </h2>
-          <p className="mt-5 text-base leading-7 text-foreground/65">Three applications that show how I approach interfaces, backend systems and the workflows between them.</p>
-        </div>
+        <SectionHeading label="Selected work" title="Practical problems. Working products.">A closer look at the products I build, the people they serve and the thinking behind them.</SectionHeading>
 
-        <div className="mt-10 space-y-8">
-          {featuredProjects.map((project, index) => (
-            <FeaturedProject key={project.id} project={project} number={index + 1} />
-          ))}
-        </div>
+        <div className="featured-grid">{featuredProjects.map(project => <FeaturedProject key={project.id} project={project} />)}</div>
 
         <div className="mt-20 border-t border-border pt-12">
-          <h3 className="text-2xl font-semibold tracking-tight text-foreground">More work & projects in development</h3>
+          <h3 className="text-2xl font-semibold tracking-tight text-foreground">More from the workbench</h3>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-foreground/60">A wider collection of applications and websites. Pending projects are still in development; their screenshots show work in progress.</p>
         </div>
         {/* Filter the wider collection without hiding the featured case studies. */}
@@ -66,7 +57,7 @@ const Projects = () => {
         <p className="mt-5 text-sm text-foreground/50" role="status">{filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"} in this collection</p>
         <Motion.div
           layout={!reduceMotion}
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
+          className="secondary-projects mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
         >
           {filteredProjects.length === 0 && <p className="py-8 text-sm text-foreground/60">No projects in this collection match this filter.</p>}
           <AnimatePresence mode="popLayout">

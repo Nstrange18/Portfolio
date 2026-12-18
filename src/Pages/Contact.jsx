@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { motion as Motion } from "framer-motion";
-import { Icon } from "@iconify/react";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+import { Icon } from "../components/Icon";
 
 const Contact = () => {
+  const reduceMotion = useReducedMotion();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
 
@@ -53,10 +54,10 @@ const Contact = () => {
         </div>
 
         <Motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.6 }}
           className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2"
         >
           {/* Contact Info */}
@@ -100,7 +101,7 @@ const Contact = () => {
                   id="name"
                   required
                   placeholder="Your name"
-                  className="w-full rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder-white/30 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/30 transition"
+                  className="w-full rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder:text-muted/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent transition"
                 />
               </div>
 
@@ -112,7 +113,7 @@ const Contact = () => {
                   id="email"
                   required
                   placeholder="you@example.com"
-                  className="w-full rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder-white/30 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/30 transition"
+                  className="w-full rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder:text-muted/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent transition"
                 />
               </div>
 
@@ -124,7 +125,7 @@ const Contact = () => {
                   required
                   rows="4"
                   placeholder="How can I help you?"
-                  className="w-full resize-none rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder-white/30 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/30 transition"
+                  className="w-full resize-none rounded-control border border-border bg-white/5 px-4 py-3 text-foreground placeholder:text-muted/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent transition"
                 ></textarea>
               </div>
 

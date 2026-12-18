@@ -1,6 +1,7 @@
-import { motion as Motion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
 
 const Experience = () => {
+  const reduceMotion = useReducedMotion();
   const experiences = [
     {
       id: 1,
@@ -48,10 +49,10 @@ const Experience = () => {
           {experiences.map((exp, i) => (
             <Motion.div
               key={exp.id}
-              initial={{ opacity: 0, x: -30 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : i * 0.1 }}
               className="relative mb-12 last:mb-0"
             >
               {/* Timeline dot */}

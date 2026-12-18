@@ -35,3 +35,13 @@ The existing contact form posts directly to Formspree. Receipt and inbox deliver
 The CV PDF is a separately maintained artifact. Phase 2 preserves it byte-for-byte; its education wording requires review against the website's pending formal graduation wording.
 
 No approved Strange Codes logo was available for Phase 2. The small portrait favicon is temporary until an approved brand asset is supplied. No production deployment is part of the local foundations work.
+
+## Phase 3 brand and composition
+
+Strange Codes is Allen Nwuba's personal freelance brand. The current wordmark is temporary typography, pending an approved logo. The palette uses charcoal `#111827`, slate `#1F2937`, off-white `#F9FAFB`, cyan `#06B6D4` and supporting gray `#D1D5DB`. Typography prefers Inter and JetBrains Mono with local system fallbacks; no remote font request or font dependency is introduced.
+
+`Brand`, `ActionLink`, `SectionHeading` and `ProjectCaseStudy` provide small shared presentation primitives. Sections remain composed explicitly in `src/App.jsx`; future sections can be inserted there and added to the navigation only once they exist. Project content remains separate from presentation in `src/data/projects.js`.
+
+`Icon` wraps the existing Iconify renderer with the nine official Tabler drawings bundled in `src/data/tabler-icons.json`; production icons require no external API request. Add any future icon to that local registry. The upstream MIT license is preserved in `public/licenses/tabler-icons-LICENSE.txt`.
+
+Start a project actions link to the existing contact section. The enquiry system, services, pricing, process and FAQ are reserved for subsequent phases. No new backend, authentication, analytics or hosting integration is included. The static Vite output remains portable; future Cloudflare Pages hosting is a candidate, with no platform resources or subdomain configured.
