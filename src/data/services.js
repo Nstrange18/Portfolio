@@ -1,5 +1,3 @@
-// Public rates stay null until Allen approves NGN and USD amounts separately.
-// USD values are independent prices, never a live currency conversion.
 export const currencies = ["NGN", "USD"];
 
 export const services = [
@@ -41,31 +39,62 @@ export const services = [
   },
 ];
 
+// Approved rates are independent NGN/USD prices, never exchange conversions.
+export const serviceRates = [
+  { id: "landing-page", title: "Landing page", serviceId: "business-websites", startingPrices: { NGN: 120000, USD: 250 } },
+  { id: "business-website", title: "Business website", serviceId: "business-websites", startingPrices: { NGN: 250000, USD: 500 } },
+  { id: "ecommerce-website", title: "E-commerce website", serviceId: "ecommerce", startingPrices: { NGN: 450000, USD: 900 } },
+  { id: "startup-mvp", title: "Startup MVP", serviceId: "mvp", startingPrices: { NGN: 750000, USD: 1500 } },
+  { id: "custom-application", title: "Custom web application", serviceId: "web-applications", startingPrices: { NGN: 800000, USD: 1500 } },
+  { id: "saas-platform", title: "SaaS platform", serviceId: "web-applications", startingPrices: { NGN: 1200000, USD: 2500 } },
+  { id: "backend-api", title: "Backend and API development", serviceId: "backend-apis", startingPrices: { NGN: 200000, USD: 400 } },
+  { id: "website-redesign", title: "Website redesign", serviceId: "maintenance", startingPrices: { NGN: 150000, USD: 300 } },
+  { id: "website-optimization", title: "Website optimization", serviceId: "maintenance", startingPrices: { NGN: 75000, USD: 150 } },
+  { id: "monthly-maintenance", title: "Monthly maintenance", serviceId: "maintenance", billing: "monthly", startingPrices: { NGN: 50000, USD: 100 } },
+];
+
+const rate = id => serviceRates.find(item => item.id === id).startingPrices;
+
 export const pricingPackages = [
   {
-    id: "website", title: "Website launch", serviceId: "business-websites", type: "Fixed scope",
-    description: "A business website or landing page with an agreed page count, content and revision allowance.",
-    includes: ["Responsive design and development", "Contact integration and basic SEO", "Testing and launch handover"],
-    startingPrices: { NGN: null, USD: null },
+    id: "website", title: "Website Launch", serviceId: "business-websites", type: "Landing-page starting scope",
+    description: "A focused landing page with agreed content and a clear enquiry path. Complete business websites start at a separate rate in the breakdown below.",
+    includes: ["Responsive landing-page design and development", "Contact integration and basic SEO", "Testing and launch handover"],
+    startingPrices: rate("landing-page"),
   },
   {
-    id: "store", title: "Online store", serviceId: "ecommerce", type: "Fixed scope",
-    description: "A store launch with agreed catalogue size, checkout needs and management tools.",
+    id: "store", title: "Online Store", serviceId: "ecommerce", type: "Agreed store scope",
+    description: "A store launch with agreed catalogue size, checkout needs and management tools. Final scope and integrations determine your quotation.",
     includes: ["Product and shopping experience", "Agreed checkout integration", "Order setup and handover"],
-    startingPrices: { NGN: null, USD: null },
+    startingPrices: rate("ecommerce-website"),
   },
   {
-    id: "custom", title: "Custom product & ongoing work", serviceId: "web-applications", type: "Custom quotation",
-    description: "Applications, SaaS, MVPs, API work and maintenance scoped around the problem you need to solve.",
-    includes: ["Discovery and feature prioritisation", "Milestones and deliverables agreed in writing", "Support options scoped separately"],
-    startingPrices: { NGN: null, USD: null },
+    id: "custom", title: "Custom Digital Product", serviceId: "mvp", type: "Basic MVP starting scope",
+    description: "An MVP focused on one core use case. Larger custom applications and SaaS platforms have separate starting rates and require a detailed scope.",
+    includes: ["Discovery and feature prioritisation", "Agreed core journey and milestones", "Testing and product handover"],
+    startingPrices: rate("startup-mvp"),
   },
 ];
+
+export const commercialPolicies = {
+  smallPayment: "50% upfront and 50% before final handover.",
+  largePayment: "40% upfront, 30% at the agreed milestone and 30% before final handover.",
+  classification: "Project classification and milestone requirements are determined in the individual written quotation.",
+  terms: [
+    "Quotations are valid for 14 days.",
+    "Two rounds of revisions are included within the agreed scope.",
+    "Additional features and scope changes are quoted separately.",
+    "A 30-day bug-fix warranty covers the agreed functionality; ongoing maintenance is billed separately.",
+    "Hosting, domains and third-party subscriptions are paid by the client.",
+    "Agreed custom source code is transferred after full payment, subject to existing and third-party licences.",
+    "Work commences after the initial payment and receipt of required project materials.",
+  ],
+};
 
 export function formatStartingPrice(plan, currency) {
   const value = plan.startingPrices[currency];
   return Number.isFinite(value) && value > 0
-    ? `From ${new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value)}`
+    ? `From ${new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value)}${plan.billing === "monthly" ? " / month" : ""}`
     : `Request a quote in ${currency}`;
 }
 

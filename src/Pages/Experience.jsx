@@ -28,12 +28,12 @@ const Experience = () => {
     },
   ];
   const education = [
-    { title: "B.Sc. Computer Science", institution: "University of Nigeria, Nsukka", date: "Computer Science coursework and final-year requirements completed in November 2026, pending formal graduation" },
+    { title: "B.Sc. Computer Science", institution: "University of Nigeria, Nsukka", date: "Academic work and final-year defence completed; formal graduation and clearance pending" },
     { title: "Computer Programming Coursework", institution: "Aptech Education Center", date: "Completed 2022" },
   ];
 
   return (
-    <section id="experience" tabIndex={-1} className="relative scroll-mt-24 overflow-hidden border-t border-border py-20 sm:py-24">
+    <section id="experience" tabIndex={-1} className="relative scroll-mt-24 overflow-hidden border-t border-border py-16 sm:py-20">
       <div className="absolute inset-0 bg-background" />
 
       <div className="relative mx-auto max-w-4xl px-5 sm:px-8 lg:px-10">

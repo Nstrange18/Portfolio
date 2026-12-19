@@ -8,7 +8,7 @@ const skills = [
 
 export default function About() {
   return (
-    <section id="about" tabIndex={-1} className="scroll-mt-24 border-t border-border py-20 sm:py-24">
+    <section id="about" tabIndex={-1} className="scroll-mt-24 border-t border-border py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
         <div>
           <ProjectImage src="/optimized/allen-nwuba-112.webp" srcSet="/optimized/allen-nwuba-112.webp 112w, /optimized/allen-nwuba-224.webp 224w" sizes="112px" alt="Allen Nwuba" width="112" height="112" loading="lazy" className="h-28 w-28 rounded-panel object-cover ring-1 ring-border" />
@@ -18,7 +18,7 @@ export default function About() {
         <div>
           <p className="max-w-prose text-base leading-8 text-muted">I'm Allen Nwuba, the developer behind Strange Codes. I build websites, full-stack applications and digital products that turn practical problems into usable software.</p>
           <p className="mt-4 max-w-prose text-base leading-8 text-muted">My experience spans frontend development, backend engineering, API integrations, product development and technical mentoring. I enjoy understanding the problem behind a feature, not just writing the code that makes it work.</p>
-          <p className="mt-4 max-w-prose text-base leading-8 text-muted">I contribute to Delobie as part of the team at FocusGrid and teach frontend development through Grid Academy. My Computer Science coursework and final-year requirements were completed in November 2026, pending formal graduation.</p>
+          <p className="mt-4 max-w-prose text-base leading-8 text-muted">I contribute to Delobie as part of the team at FocusGrid and teach frontend development through Grid Academy. My Computer Science academic work and final-year defence are complete; formal graduation and clearance are pending.</p>
           <a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="resume-link">Download my résumé</a>
           <dl className="mt-8 divide-y divide-border border-t border-border">
             {skills.map(({ title, tools }) => <div key={title} className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr]"><dt className="text-sm font-medium text-muted">{title}</dt><dd className="text-sm leading-7 text-muted">{tools}</dd></div>)}

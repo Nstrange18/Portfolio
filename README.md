@@ -2,6 +2,12 @@
 
 Allen Nwuba's React portfolio, undergoing a phased transition into a freelance development website. Production: [strange-codes.vercel.app](https://strange-codes.vercel.app).
 
+## Current release status: Phase 6
+
+Phase 6 supersedes the historical pricing and policy notes below. The ten approved independent NGN/USD starting rates, three primary packages and payment policies are centralized in `src/data/services.js`. The detailed rates and commercial terms use compact, keyboard-accessible disclosure controls. Monthly maintenance is explicitly recurring. See [Phase 6 release record](docs/phase-6-release.md) for deployment checks and outstanding release gates. Vercel remains the production fallback until the Cloudflare release is verified.
+
+`npm run build` creates the Vite `dist` output and then generates Cloudflare Pages security/cache headers and `release.json`. No server functions, runtime secrets or new dependencies are required. Inline structured-data scripts receive exact CSP hashes; inline styles are allowed for existing Motion animations. Preview deployments must be verified before publishing production.
+
 ## Stack and commands
 
 React 19, Vite 7, Tailwind CSS 4, Framer Motion and Iconify. This is a single-page application with section anchors; there is no routing library or application backend in this repository.

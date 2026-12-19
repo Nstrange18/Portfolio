@@ -20,7 +20,7 @@ const Projects = () => {
     <section
       id="projects"
       tabIndex={-1}
-      className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden py-16 sm:py-20"
     >
       <div className="absolute inset-0 bg-background/80" />
 

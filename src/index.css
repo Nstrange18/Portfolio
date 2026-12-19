@@ -311,3 +311,26 @@ summary::-webkit-details-marker { display: none; }
 @media (min-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; } }
 
 .theme-toggle[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+
+/* Phase 6: compact supporting detail, without changing the approved composition. */
+.client-section { padding-block: 56px; }
+.project-stack { font-size: .75rem; }
+.release-note { font-size: .8125rem; }
+.pricing-detail { margin-top: 20px; padding: 0 22px 22px; border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.pricing-detail:not([open]) { padding-bottom: 0; }
+.pricing-detail > summary { min-height: 60px; padding-block: 18px; font-weight: 600; cursor: pointer; list-style: revert; }
+.pricing-detail > summary::marker { color: var(--color-accent); }
+.rate-list { margin-top: 20px; display: grid; gap: 18px; }
+.rate-list > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px 18px; }
+.rate-list dt { font-weight: 550; font-size: .875rem; }
+.rate-list dd { color: var(--color-muted); font-size: .875rem; }
+.rate-list .action-link { min-height: 44px; padding: 8px 14px; grid-column: 1 / -1; justify-self: start; }
+.payment-schedules { display: grid; gap: 18px; margin-top: 16px; color: var(--color-muted); line-height: 1.8; font-size: .9375rem; }
+.payment-schedules strong { display: block; color: var(--color-foreground); margin-bottom: 6px; }
+.commercial-list { display: grid; gap: 10px; margin: 20px 0 0; padding-left: 18px; list-style: disc; color: var(--color-muted); font-size: .875rem; line-height: 1.8; }
+@media (min-width: 640px) {
+  .rate-list > div { grid-template-columns: minmax(0,1fr) minmax(180px,auto) auto; }
+  .rate-list .action-link { grid-column: auto; }
+  .payment-schedules { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) { .client-section { padding-block: 72px; } }

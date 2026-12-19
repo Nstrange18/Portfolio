@@ -1,6 +1,6 @@
 import SectionHeading from "../components/SectionHeading";
 import EnquiryLink from "../components/EnquiryLink";
-import { currencies, pricingPackages, formatStartingPrice } from "../data/services";
+import { currencies, pricingPackages, serviceRates, commercialPolicies, formatStartingPrice } from "../data/services";
 
 export default function Pricing({ currency, onCurrencyChange, onEnquire }) {
   return <section id="pricing" tabIndex={-1} className="client-section pricing-section">
@@ -13,6 +13,20 @@ export default function Pricing({ currency, onCurrencyChange, onEnquire }) {
         <ul>{plan.includes.map(item => <li key={item}>{item}</li>)}</ul>
         <EnquiryLink serviceId={plan.serviceId} onEnquire={onEnquire}>Request a quote<span className="sr-only"> for {plan.title}</span></EnquiryLink>
       </article>)}</div>
+      <details className="pricing-detail">
+        <summary>Service-specific starting prices</summary>
+        <p className="pricing-note">All amounts are starting prices. NGN and USD are independent commercial rates. Monthly maintenance is a recurring monthly service; its scope is agreed in your quotation.</p>
+        <dl className="rate-list">{serviceRates.map(rate => <div key={rate.id}>
+          <dt>{rate.title}</dt><dd>{formatStartingPrice(rate, currency)}</dd>
+          <EnquiryLink serviceId={rate.serviceId} onEnquire={onEnquire} variant="secondary" icon={null} aria-label={`Enquire about ${rate.title}`}>Enquire</EnquiryLink>
+        </div>)}</dl>
+      </details>
+      <details id="commercial-terms" className="pricing-detail">
+        <summary>Payment and project terms</summary>
+        <div className="payment-schedules"><p><strong>Small projects</strong>{commercialPolicies.smallPayment}</p><p><strong>Large projects</strong>{commercialPolicies.largePayment}</p></div>
+        <p className="pricing-note">{commercialPolicies.classification}</p>
+        <ul className="commercial-list">{commercialPolicies.terms.map(term => <li key={term}>{term}</li>)}</ul>
+      </details>
     </div>
   </section>;
 }

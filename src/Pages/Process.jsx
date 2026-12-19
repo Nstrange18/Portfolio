@@ -3,10 +3,10 @@ import ActionLink from "../components/ActionLink";
 
 const workflow = [
   ["Project discovery", "Tell me what you want to achieve, who it is for and what is getting in the way. We clarify priorities, constraints and the right next step."],
-  ["Scope and quotation", "We agree on deliverables, responsibilities, milestones and pricing in writing before development begins."],
-  ["Design and development", "I build the agreed solution with review points so you can give feedback as the work takes shape."],
+  ["Scope and quotation", "We agree on deliverables, responsibilities, project classification, payment stages and milestones in your written quotation."],
+  ["Design and development", "Work begins after the initial payment and receipt of required materials. I build the agreed solution with review points for your feedback."],
   ["Testing and delivery", "We review the key user journeys, check responsive behaviour and resolve agreed issues before launch and handover."],
-  ["Post-launch support", "We agree any handover help, maintenance or further improvements separately, with clear scope and availability."],
+  ["Post-launch support", "The 30-day bug-fix warranty covers agreed functionality. Ongoing maintenance and further improvements are scoped and billed separately."],
 ];
 
 export default function Process() {
