@@ -52,4 +52,12 @@ Start a project actions link to the contact section. Phase 4 adds services, quot
 
 Service/pricing links use `EnquiryLink` and shared App state to preselect the contact service while keeping the normal `#contact` anchor. The form retains the existing public Formspree endpoint, adds accessible validation, persistent feedback, duplicate-request prevention, a 20-second timeout, rate-limit messaging and the supported `_gotcha` honeypot. It never claims inbox delivery from HTTP acceptance. Routine QA intercepts all submissions; live delivery and account-level spam settings remain unverified.
 
-The site deliberately retains its approved dark navy presentation under both OS color preferences; there is no light-theme toggle. Static Vite output remains suitable for a later Cloudflare Pages evaluation. The current public portfolio remains https://strange-codes.vercel.app. Phase 5, hosting migration and release actions require separate approval.
+Phase 4 used a fixed dark presentation; Phase 5 adds the persistent theme control described below. Static Vite output remains suitable for a later Cloudflare Pages evaluation. The current public portfolio remains https://strange-codes.vercel.app. Phase 5, hosting migration and release actions require separate approval.
+
+## Phase 5 identity and launch readiness
+
+The default Forest & Copper theme and optional Sandstone & Rust theme share semantic tokens in `src/index.css`. `public/theme-init.js` applies a valid saved choice before CSS paints; first-time visitors start dark. `ThemeToggle` stores only the theme preference and remains usable when browser storage is unavailable. Manrope headings, DM Sans body text and IBM Plex Mono technical details are self-hosted under `public/fonts/`, with OFL licences in `public/licenses/`. Screenshot and portrait colours are preserved.
+
+The FAQ uses native details/summary controls and neutral wording for policies awaiting agreement. Public pricing remains quote-only. `docs/phase-5-commercial-proposal.md` is review-only, and `docs/phase-5-contact-verification.md` contains the fictional test that must not be sent until its destination is confirmed and Allen authorizes it.
+
+SEO now includes Person/WebSite structured data, Open Graph/Twitter metadata, a locally generated social image, portrait-based icons, robots.txt and a one-URL sitemap. All production URL references retain the current Vercel address; no new canonical URL is introduced. Social assets are local release changes and are not available at the production URL until separately deployed. See `docs/phase-5-cloudflare-readiness.md` for build settings, routing, contact limitations and the later release sequence. No Cloudflare resource or deployment is part of Phase 5.

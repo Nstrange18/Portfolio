@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://strange-codes.vercel.app/sitemap.xml

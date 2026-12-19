@@ -10,6 +10,7 @@ import Experience from "./Pages/Experience";
 import Services from "./Pages/Services";
 import Pricing from "./Pages/Pricing";
 import Process from "./Pages/Process";
+import FAQ from "./Pages/FAQ";
 import './App.css'
 
 
@@ -30,6 +31,7 @@ function App() {
             <Process />
             <About />
             <Experience />
+            <FAQ />
             <Contact service={service} onServiceChange={setService} currency={currency} />
           </main>
         </MotionConfig>
