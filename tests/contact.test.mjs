@@ -36,6 +36,8 @@ test('accepted enquiry sends exactly two separate messages with correct Reply-To
     assert.equal(emails[0].to[0].email, f.env.ENQUIRY_RECIPIENT_EMAIL); assert.equal(emails[1].to[0].email, body.email);
     assert.ok(emails.every(e => e.textContent && e.htmlContent.includes('width=device-width') && e.headers.IdempotencyKey));
     assert.match(emails[0].textContent, /₦750,000/);
+    assert.match(emails[1].textContent, /inbox and spam\/junk folder/);
+    assert.match(emails[1].htmlContent, /inbox and spam\/junk folder/);
     const verify = f.calls[0].init.body; assert.equal(verify.get('secret'), f.env.TURNSTILE_SECRET_KEY); assert.equal(verify.get('remoteip'), '192.0.2.10');
   } finally { f.db.close(); }
 });

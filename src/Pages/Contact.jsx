@@ -83,29 +83,28 @@ export default function Contact({ service, onServiceChange, currency }) {
     try {
       const response = await fetch(endpoint, { method: "POST", body: JSON.stringify(payload), headers: { Accept: "application/json", "Content-Type": "application/json" }, signal: controller.signal });
       const result = await response.json();
-      const reference = result.reference ? ` Reference: ${result.reference}.` : "";
       if (response.ok && result.status === "accepted") {
-        setStatus({ type: "success", text: result.message + reference });
-        toast.success("Enquiry accepted by the email service.", { id: notification });
+        setStatus({ type: "success", text: result.message, reference: result.reference });
+        toast.success("Enquiry accepted", { id: notification, description: "Check your inbox and spam/junk folder for your acknowledgement and my reply." });
         form.reset();
         onServiceChange("");
         requestReference.current = null;
       } else if (["partial", "processing", "uncertain"].includes(result.status)) {
-        const text = result.message + reference;
-        setStatus({ type: "warning", text, hold: true });
-        toast.warning(text, { id: notification, duration: Infinity });
+        const text = result.message;
+        setStatus({ type: "warning", text, reference: result.reference, hold: true });
+        toast.warning("Delivery needs checking", { id: notification, description: text, duration: Infinity });
       } else {
         if (result.errors) setErrors(result.errors);
         const text = result.message || "Your enquiry could not be submitted. Please email Allen directly.";
-        setStatus({ type: "error", text: text + reference });
-        toast.error(text, { id: notification });
+        setStatus({ type: "error", text, reference: result.reference });
+        toast.error("Enquiry needs attention", { id: notification, description: text });
         const invalidField = Object.keys(result.errors || {}).find(key => form.elements[key]);
         if (invalidField) form.elements[invalidField].focus();
       }
     } catch (error) {
-      const text = `${error.name === "AbortError" ? "The request timed out." : "A connection error interrupted the request."} Delivery is uncertain. Please do not resubmit; email Allen directly. Reference: ${payload.requestId}.`;
-      setStatus({ type: "warning", text, hold: true });
-      toast.warning(text, { id: notification, duration: Infinity });
+      const text = `${error.name === "AbortError" ? "The request timed out." : "A connection error interrupted the request."} Delivery is uncertain. Please do not resubmit; email Allen directly.`;
+      setStatus({ type: "warning", text, reference: payload.requestId, hold: true });
+      toast.warning("Delivery needs checking", { id: notification, description: text, duration: Infinity });
     } finally {
       clearTimeout(timeout);
       pending.current = null;
@@ -146,7 +145,10 @@ export default function Contact({ service, onServiceChange, currency }) {
       <p id="security-feedback" tabIndex={-1} className="field-help" role={securityError ? "alert" : undefined}>{securityError || "Protected by Cloudflare Turnstile."}</p>
       <p className="field-help">Your enquiry is processed by Cloudflare and sent through Brevo to Allen and to your email as an acknowledgement. Security checks use your IP address; rate-limit and duplicate records use keyed fingerprints and expire after 24 hours, with expired records removed on subsequent valid submissions. Enquiries are used to respond to your request, not for marketing. <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noreferrer">Brevo privacy policy</a> · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy policy</a>. For access or deletion requests, email Allen directly.</p>
       <button type="submit" disabled={isSubmitting || status?.hold} className="action-link action-primary submit-enquiry">{isSubmitting ? <><Icon icon="tabler:loader-2" className="animate-spin" />Sending enquiry...</> : <>Send project enquiry<Icon icon="tabler:arrow-up-right" /></>}</button>
-      <div ref={feedback} tabIndex={-1} className="form-feedback" role={status?.type === "error" || status?.type === "warning" ? "alert" : "status"} aria-live={status?.type === "error" || status?.type === "warning" ? "assertive" : "polite"}>{status && <p className={status.type === "error" ? "field-error" : status.type === "warning" ? "text-warning" : "text-success"}>{status.text}</p>}</div>
+      <div ref={feedback} tabIndex={-1} className="form-feedback" role={status?.type === "error" || status?.type === "warning" ? "alert" : "status"} aria-live={status?.type === "error" || status?.type === "warning" ? "assertive" : "polite"}>{status && <div className={`enquiry-result enquiry-result-${status.type}`}>
+        <div><p className="result-state">{status.type === "success" ? "Submission accepted" : status.type === "warning" ? "Delivery update" : "Submission update"}</p><h3>{status.type === "success" ? "Thank you for sharing your idea." : status.type === "warning" ? "Delivery needs checking." : "Your enquiry needs attention."}</h3><p className="result-copy">{status.text}</p>{status.type === "success" && <p className="result-mail-note"><Icon icon="tabler:mail" /><span>Check your inbox and spam/junk folder for your acknowledgement and my reply.</span></p>}</div>
+        {status.reference && <div className="result-reference"><div><p className="reference-label">Enquiry reference</p><code>{status.reference}</code></div><button type="button" className="copy-reference" onClick={async () => { try { await navigator.clipboard.writeText(status.reference); toast.success("Reference copied"); } catch { toast.error("Couldn't copy the reference", { description: "Please select and copy the reference shown here." }); } }}>Copy reference</button></div>}
+      </div>}</div>
     </form>
   </div></section>;
 }
