@@ -9,7 +9,7 @@ export default function Hero() {
       <h1>Your idea. My code.<br /><span className="text-accent">Real solutions.</span></h1>
       <p className="hero-description">I'm a freelance full-stack developer helping businesses, startups and entrepreneurs turn ideas into functional websites, custom applications and digital products.</p>
       <p className="availability"><span aria-hidden="true" />Available for freelance and remote opportunities.</p>
-      <div className="hero-actions"><ActionLink href="#contact">Start a project</ActionLink><ActionLink href="#projects" variant="secondary" icon="tabler:arrow-down-right">Explore my work</ActionLink></div>
+      <div className="hero-actions"><ActionLink href="#contact" magnetic>Start a project</ActionLink><ActionLink href="#projects" variant="secondary" icon="tabler:arrow-down-right">Explore my work</ActionLink></div>
       <a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="resume-link">Download my résumé <Icon icon="tabler:download" aria-hidden="true" /></a>
     </div>
     <figure className="hero-portrait">

@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import ActionLink from "./ActionLink";
 import ThemeToggle from "./ThemeToggle";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+import SelectionIndicator from "./SelectionIndicator";
+import { motionSettings } from "../lib/motion";
 
 const links = [{href:"#services",label:"Services"},{href:"#projects",label:"Work"},{href:"#pricing",label:"Pricing"},{href:"#about",label:"About"},{href:"#experience",label:"Experience"},{href:"#contact",label:"Contact"}];
 
@@ -10,6 +13,7 @@ export default function Navbar() {
   const [open,setOpen]=useState(false);
   const [active,setActive]=useState("home");
   const menuButton=useRef(null);
+  const reduced=useReducedMotion();
 
   useEffect(()=>{
     const sections=[...document.querySelectorAll("main > section")];
@@ -51,11 +55,11 @@ export default function Navbar() {
   return <nav aria-label="Main navigation" className="site-nav">
     <div className="nav-inner section-shell">
       <a href="#home" aria-label="Strange Codes home" className="brand-link"><Brand /></a>
-      <div className="desktop-nav">{links.map(link=><a key={link.href} href={link.href} aria-current={active===link.href.slice(1)?"location":undefined} className="nav-link">{link.label}</a>)}<a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="nav-link" aria-label="Download Allen Nwuba’s CV">CV <Icon icon="tabler:download" aria-hidden="true" /></a></div>
+      <div className="desktop-nav">{links.map(link=><a key={link.href} href={link.href} aria-current={active===link.href.slice(1)?"location":undefined} className="nav-link">{link.label}{active===link.href.slice(1)&&<SelectionIndicator id="active-navigation" className="nav-indicator" />}</a>)}<a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="nav-link" aria-label="Download Allen Nwuba’s CV">CV <Icon icon="tabler:download" aria-hidden="true" /></a></div>
       <div className="nav-actions"><ThemeToggle /><ActionLink href="#contact" className="nav-project-action">Start a project</ActionLink><button ref={menuButton} type="button" onClick={()=>setOpen(value=>!value)} className="menu-button" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-menu"><Icon icon={open?"tabler:x":"tabler:menu-2"} aria-hidden="true" /></button></div>
     </div>
-    <div id="mobile-menu" hidden={!open} className="mobile-menu">
+    <Motion.div id="mobile-menu" aria-hidden={!open} inert={!open} data-open={open} initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0, scale: open ? 1 : 0.98 }} transition={{ duration: reduced ? 0 : motionSettings.settle, ease: motionSettings.ease }} className="mobile-menu">
       <div className="section-shell">{links.map(link=><a key={link.href} href={link.href} onClick={event=>navigate(event,link.href)} aria-current={active===link.href.slice(1)?"location":undefined} className="nav-link">{link.label}</a>)}<a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="nav-link" onClick={()=>setOpen(false)}>Download CV <Icon icon="tabler:download" aria-hidden="true" /></a><ActionLink href="#contact" onClick={event=>navigate(event,"#contact")}>Start a project</ActionLink></div>
-    </div>
+    </Motion.div>
   </nav>;
 }

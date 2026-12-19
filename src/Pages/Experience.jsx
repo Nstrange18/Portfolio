@@ -1,5 +1,6 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
 import { Icon } from "../components/Icon";
+import { motionSettings } from "../lib/motion";
 
 const Experience = () => {
   const reduceMotion = useReducedMotion();
@@ -47,13 +48,13 @@ const Experience = () => {
         </div>
 
         <div className="relative border-l border-border pl-6 sm:pl-8 ml-4 sm:ml-6">
-          {experiences.map((exp, i) => (
+          {experiences.map((exp) => (
             <Motion.div
               key={exp.id}
-              initial={reduceMotion ? false : { opacity: 0, x: -30 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -motionSettings.entrance }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : i * 0.1 }}
+              transition={{ duration: reduceMotion ? 0 : motionSettings.reveal, ease: motionSettings.ease }}
               className="relative mb-12 last:mb-0"
             >
               {/* Timeline dot */}

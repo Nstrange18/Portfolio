@@ -1,9 +1,9 @@
 import { Icon } from "./Icon";
-import ProjectImage from "./ProjectImage";
+import ProjectScreenshot from "./ProjectScreenshot";
 
 export default function ProjectCard({ title, description, tech, image, imageAlt, imageSrcSet, imageWidth, imageHeight, role, github, live, status }) {
   return <article className="secondary-card">
-    <ProjectImage src={image} srcSet={imageSrcSet} sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw" alt={imageAlt || `${title} application preview`} width={imageWidth || 1280} height={imageHeight || 640} className="aspect-[2/1] w-full rounded-control bg-surface object-contain" />
+    <ProjectScreenshot src={image} srcSet={imageSrcSet} sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw" alt={imageAlt || `${title} application preview`} width={imageWidth || 1280} height={imageHeight || 640} className="aspect-[2/1] w-full rounded-control bg-surface object-contain" />
     <div className="flex flex-1 flex-col pt-5">
       <p className={status === "Completed" ? "text-xs text-success" : "text-xs text-warning"}>{status}</p>
       <h3 className="mt-2 font-semibold tracking-tight">{title}</h3>

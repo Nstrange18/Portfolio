@@ -13,6 +13,8 @@ import Process from "./Pages/Process";
 import FAQ from "./Pages/FAQ";
 import Toaster from "./components/ui/sonner";
 import Credentials from "./Pages/Credentials";
+import { motionSettings, motionTokens } from "./lib/motion";
+import './motion.css';
 import './App.css'
 
 
@@ -20,11 +22,10 @@ function App() {
   const [service, setService] = useState("");
   const [currency, setCurrency] = useState("NGN");
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background">
+    <MotionConfig reducedMotion="user" transition={{ duration: motionSettings.settle, ease: motionSettings.ease }}><div style={motionTokens} className="relative min-h-screen overflow-x-clip bg-background">
       <div className="relative z-10">
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
-        <MotionConfig reducedMotion="user">
           <main id="main-content" tabIndex={-1}>
             <Hero />
             <Services onEnquire={setService} />
@@ -37,11 +38,10 @@ function App() {
             <FAQ />
             <Contact service={service} onServiceChange={setService} currency={currency} />
           </main>
-        </MotionConfig>
         <Footer />
         <Toaster />
       </div>
-    </div>
+    </div></MotionConfig>
   );
 }
 

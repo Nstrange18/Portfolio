@@ -4,6 +4,8 @@ import { featuredProjects, otherProjects } from "../data/projects";
 import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedProject from "../components/FeaturedProject";
+import SelectionIndicator from "../components/SelectionIndicator";
+import { motionSettings } from "../lib/motion";
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -41,13 +43,13 @@ const Projects = () => {
               key={filter}
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
-              className={`min-h-11 cursor-pointer rounded-control px-5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus ${
+              className={`selection-option min-h-11 cursor-pointer rounded-control px-5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus ${
                 activeFilter === filter
-                  ? "bg-accent text-on-accent"
+                  ? "text-on-accent"
                   : "bg-surface text-muted hover:bg-elevated hover:text-foreground"
               }`}
             >
-              {filter}
+              {activeFilter === filter && <SelectionIndicator id="project-filter" />}<span>{filter}</span>
             </button>
           ))}
         </div>
@@ -66,7 +68,7 @@ const Projects = () => {
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                transition={{ duration: reduceMotion ? 0 : motionSettings.settle, ease: motionSettings.ease }}
               >
                 <ProjectCard {...project} />
               </Motion.div>

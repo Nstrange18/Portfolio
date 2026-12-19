@@ -1,12 +1,12 @@
 import { Icon } from "./Icon";
-import ProjectImage from "./ProjectImage";
+import ProjectScreenshot from "./ProjectScreenshot";
 import ProjectCaseStudy from "./ProjectCaseStudy";
 
 export default function FeaturedProject({project}) {
   const flagship=project.id==="vowlink";
   return <article className={"featured-project "+(flagship?"flagship":"")}>
     <div className="featured-overview">
-      <div className="featured-preview"><ProjectImage src={project.image} srcSet={project.imageSrcSet} sizes={flagship?"(min-width: 1024px) 700px, 100vw":"(min-width: 768px) 550px, 100vw"} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} className="project-preview" /></div>
+      <div className="featured-preview"><ProjectScreenshot src={project.image} srcSet={project.imageSrcSet} sizes={flagship?"(min-width: 1024px) 700px, 100vw":"(min-width: 768px) 550px, 100vw"} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} className="project-preview" /></div>
       <div className="featured-copy">
         <p className="project-label">{flagship?"Flagship product":project.categoryLabel}</p>
         <h3>{project.title}</h3>
