@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
 
 # Editor directories and files
 .vscode/*

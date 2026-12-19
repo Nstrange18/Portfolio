@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Icon } from "../components/Icon";
 import SectionHeading from "../components/SectionHeading";
 import { services, timelines } from "../data/services";
+import Turnstile from "../components/Turnstile";
 
-const endpoint = "https://formspree.io/f/xpqqaaek";
+const endpoint = "/api/contact";
 const emailAddress = "nwubachukwuemelie@gmail.com";
 
 function validate(form, service) {
@@ -22,6 +24,11 @@ export default function Contact({ service, onServiceChange, currency }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
+  const [token, setToken] = useState("");
+  const [securityError, setSecurityError] = useState("");
+  const [challengeKey, setChallengeKey] = useState(0);
+  const requestReference = useRef(null);
+  const onToken = useCallback((value, error) => { setToken(value); setSecurityError(error); }, []);
   const pending = useRef(null);
   const feedback = useRef(null);
 
@@ -35,17 +42,18 @@ export default function Contact({ service, onServiceChange, currency }) {
       delete next[field];
       return next;
     });
-    setStatus(null);
+    setStatus(previous => previous?.hold ? previous : null);
   };
 
   const handleSubmit = async event => {
     event.preventDefault();
-    if (pending.current) return;
+    if (pending.current || status?.hold) return;
     const form = event.currentTarget;
     const invalid = validate(form, service);
     setErrors(invalid);
     setStatus(null);
     if (Object.keys(invalid).length) {
+      toast.error("Please check the highlighted fields.");
       form.elements[Object.keys(invalid)[0]].focus();
       return;
     }
@@ -54,33 +62,55 @@ export default function Contact({ service, onServiceChange, currency }) {
       setStatus({ type: "error", text: "Your enquiry could not be submitted. Please email me directly." });
       return;
     }
-    data.set("service", services.find(item => item.id === service)?.title || "Career or other enquiry");
-    data.set("service_id", service);
-    data.set("preferred_currency", currency);
-    data.set("_subject", "Strange Codes project enquiry");
-    for (const field of ["name", "email", "company", "budget", "message"]) data.set(field, String(data.get(field) || "").trim());
+    if (!token) {
+      setSecurityError("Complete the security check before sending.");
+      toast.error("Complete the security check before sending.");
+      document.getElementById("security-feedback")?.focus();
+      return;
+    }
+    const payload = Object.fromEntries(["name", "email", "company", "budget", "message", "timeline", "_gotcha"].map(field => [field, String(data.get(field) || "").trim()]));
+    payload.service = service;
+    payload.currency = currency;
+    const signature = JSON.stringify(payload);
+    if (requestReference.current?.signature !== signature) requestReference.current = { signature, id: crypto.randomUUID() };
+    payload.requestId = requestReference.current.id;
+    payload.turnstileToken = token;
     const controller = new AbortController();
     pending.current = controller;
     setIsSubmitting(true);
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const notification = toast.loading("Sending your project enquiry…");
+    const timeout = setTimeout(() => controller.abort(), 45000);
     try {
-      const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: controller.signal });
-      if (!response.ok) {
-        setStatus({ type: "error", text: response.status === 429
-          ? "Too many attempts. Please wait a few minutes before trying again, or email me directly."
-          : "Your enquiry could not be submitted. Your details are still here; please try again or email me directly." });
-      } else {
-        setStatus({ type: "success", text: "Your enquiry was accepted by the contact service. Thank you for sharing your idea. You can also reach me directly by email." });
+      const response = await fetch(endpoint, { method: "POST", body: JSON.stringify(payload), headers: { Accept: "application/json", "Content-Type": "application/json" }, signal: controller.signal });
+      const result = await response.json();
+      const reference = result.reference ? ` Reference: ${result.reference}.` : "";
+      if (response.ok && result.status === "accepted") {
+        setStatus({ type: "success", text: result.message + reference });
+        toast.success("Enquiry accepted by the email service.", { id: notification });
         form.reset();
         onServiceChange("");
+        requestReference.current = null;
+      } else if (["partial", "processing", "uncertain"].includes(result.status)) {
+        const text = result.message + reference;
+        setStatus({ type: "warning", text, hold: true });
+        toast.warning(text, { id: notification, duration: Infinity });
+      } else {
+        if (result.errors) setErrors(result.errors);
+        const text = result.message || "Your enquiry could not be submitted. Please email Allen directly.";
+        setStatus({ type: "error", text: text + reference });
+        toast.error(text, { id: notification });
+        const invalidField = Object.keys(result.errors || {}).find(key => form.elements[key]);
+        if (invalidField) form.elements[invalidField].focus();
       }
     } catch (error) {
-      setStatus({ type: "error", text: error.name === "AbortError"
-        ? "The request timed out. Delivery is uncertain. Please email me directly before retrying."
-        : "A connection error interrupted the request. Delivery is uncertain. Your details are still here; please email me directly or try again." });
+      const text = `${error.name === "AbortError" ? "The request timed out." : "A connection error interrupted the request."} Delivery is uncertain. Please do not resubmit; email Allen directly. Reference: ${payload.requestId}.`;
+      setStatus({ type: "warning", text, hold: true });
+      toast.warning(text, { id: notification, duration: Infinity });
     } finally {
       clearTimeout(timeout);
       pending.current = null;
+      setToken("");
+      setChallengeKey(previous => previous + 1);
       setIsSubmitting(false);
       feedback.current?.focus();
     }
@@ -112,9 +142,11 @@ export default function Contact({ service, onServiceChange, currency }) {
         <div className="field-full"><label htmlFor="message">Project description</label><textarea id="message" name="message" required minLength={20} maxLength={5000} rows={6} {...fieldProps("message")} /><p id="message-help" className="field-help">Include your goal, main features and any useful reference links. 20-5,000 characters.</p>{errorText("message")}</div>
         <div className="form-trap" aria-hidden="true"><label htmlFor="website-check">Leave this field empty</label><input id="website-check" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" /></div>
       </fieldset>
-      <p className="field-help">Your details are sent through Formspree to handle this enquiry. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer">Formspree privacy policy</a>.</p>
-      <button type="submit" disabled={isSubmitting} className="action-link action-primary submit-enquiry">{isSubmitting ? <><Icon icon="tabler:loader-2" className="animate-spin" />Sending enquiry...</> : <>Send project enquiry<Icon icon="tabler:arrow-up-right" /></>}</button>
-      <div ref={feedback} tabIndex={-1} className="form-feedback" role={status?.type === "error" ? "alert" : "status"} aria-live={status?.type === "error" ? "assertive" : "polite"}>{status && <p className={status.type === "error" ? "field-error" : "text-success"}>{status.text}</p>}</div>
+      <Turnstile onToken={onToken} resetKey={challengeKey} />
+      <p id="security-feedback" tabIndex={-1} className="field-help" role={securityError ? "alert" : undefined}>{securityError || "Protected by Cloudflare Turnstile."}</p>
+      <p className="field-help">Your enquiry is processed by Cloudflare and sent through Brevo to Allen and to your email as an acknowledgement. Security checks use your IP address; rate-limit and duplicate records use keyed fingerprints and expire after 24 hours, with expired records removed on subsequent valid submissions. Enquiries are used to respond to your request, not for marketing. <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noreferrer">Brevo privacy policy</a> · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy policy</a>. For access or deletion requests, email Allen directly.</p>
+      <button type="submit" disabled={isSubmitting || status?.hold} className="action-link action-primary submit-enquiry">{isSubmitting ? <><Icon icon="tabler:loader-2" className="animate-spin" />Sending enquiry...</> : <>Send project enquiry<Icon icon="tabler:arrow-up-right" /></>}</button>
+      <div ref={feedback} tabIndex={-1} className="form-feedback" role={status?.type === "error" || status?.type === "warning" ? "alert" : "status"} aria-live={status?.type === "error" || status?.type === "warning" ? "assertive" : "polite"}>{status && <p className={status.type === "error" ? "field-error" : status.type === "warning" ? "text-warning" : "text-success"}>{status.text}</p>}</div>
     </form>
   </div></section>;
 }

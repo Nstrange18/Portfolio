@@ -11,7 +11,7 @@ export default function About() {
     <section id="about" tabIndex={-1} className="scroll-mt-24 border-t border-border py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
         <div>
-          <ProjectImage src="/optimized/allen-nwuba-112.webp" srcSet="/optimized/allen-nwuba-112.webp 112w, /optimized/allen-nwuba-224.webp 224w" sizes="112px" alt="Allen Nwuba" width="112" height="112" loading="lazy" className="h-28 w-28 rounded-panel object-cover ring-1 ring-border" />
+          <ProjectImage src="/optimized/allen-professional-112.webp" srcSet="/optimized/allen-professional-112.webp 112w, /optimized/allen-professional-224.webp 224w" sizes="112px" alt="Allen Nwuba" width="112" height="112" loading="lazy" className="h-28 w-28 rounded-panel object-cover ring-1 ring-border" />
           <p className="mt-7 text-sm font-medium text-accent">About & skills</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">The developer behind Strange Codes.</h2>
         </div>

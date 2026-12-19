@@ -13,7 +13,7 @@ export default function Hero() {
       <a href="/Nwuba_Allen_Full_Stack_Developer_CV.pdf" download className="resume-link">Download my résumé <Icon icon="tabler:download" aria-hidden="true" /></a>
     </div>
     <figure className="hero-portrait">
-      <ProjectImage src="/optimized/allen-portrait-768.webp" srcSet="/optimized/allen-portrait-480.webp 480w, /optimized/allen-portrait-768.webp 768w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 400px, calc(100vw - 40px)" width="768" height="960" loading="eager" fetchPriority="high" alt="Allen Nwuba, the developer behind Strange Codes" className="portrait-image" />
+      <ProjectImage src="/optimized/allen-professional-768.webp" srcSet="/optimized/allen-professional-480.webp 480w, /optimized/allen-professional-768.webp 768w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 400px, calc(100vw - 40px)" width="768" height="960" loading="eager" fetchPriority="high" alt="Allen Nwuba, the developer behind Strange Codes" className="portrait-image" />
       <figcaption><span>Allen Nwuba</span><span>Freelance Full-Stack Developer<br />&amp; Digital Product Builder</span></figcaption>
     </figure>
   </section>;

@@ -11,6 +11,8 @@ import Services from "./Pages/Services";
 import Pricing from "./Pages/Pricing";
 import Process from "./Pages/Process";
 import FAQ from "./Pages/FAQ";
+import Toaster from "./components/ui/sonner";
+import Credentials from "./Pages/Credentials";
 import './App.css'
 
 
@@ -31,11 +33,13 @@ function App() {
             <Process />
             <About />
             <Experience />
+            <Credentials />
             <FAQ />
             <Contact service={service} onServiceChange={setService} currency={currency} />
           </main>
         </MotionConfig>
         <Footer />
+        <Toaster />
       </div>
     </div>
   );

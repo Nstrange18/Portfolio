@@ -1,0 +1,23 @@
+{
+  "name": "strange-codes",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-19",
+  "vars": {
+    "BREVO_SENDER_EMAIL": "strangecodes@vowlink.co",
+    "BREVO_SENDER_NAME": "Strange Codes",
+    "ENQUIRY_RECIPIENT_EMAIL": "nwubachukwuemelie@gmail.com",
+    "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG3iMu1snLuq5cLq"
+  },
+  "d1_databases": [{ "binding": "CONTACT_DB", "database_name": "strange-codes-contact-production", "database_id": "abf04715-3982-4393-b02a-bfafbb0a4795" }],
+  "env": {
+    "preview": {
+      "vars": {
+        "BREVO_SENDER_EMAIL": "strangecodes@vowlink.co",
+        "BREVO_SENDER_NAME": "Strange Codes",
+        "ENQUIRY_RECIPIENT_EMAIL": "nwubachukwuemelie@gmail.com",
+        "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG3iMu1snLuq5cLq"
+      },
+      "d1_databases": [{ "binding": "CONTACT_DB", "database_name": "strange-codes-contact-preview", "database_id": "fdd50d8a-9272-4343-ba55-205252188ddc" }]
+    }
+  }
+}

@@ -4,6 +4,10 @@ Allen Nwuba's React portfolio, undergoing a phased transition into a freelance d
 
 ## Current release status: Phase 6
 
+The current preview contact flow uses a Cloudflare Pages Function at `/api/contact`, Brevo transactional email, server-verified Turnstile and separate D1 security stores for preview and production. See [contact operations](docs/contact-operations.md). Formspree is retained only as a documented manual rollback. Never send through both providers. `npm run test:contact` runs isolated backend tests with mocked network responses; manual inbox confirmation is required before production release.
+
+The approved professional portrait, five supplied credential previews, completed Delobie entry and full-time FocusGrid role are included in this preview update. DearScene's completed media/sharing status is confirmed by Allen. The Latest2 CV review draft is maintained under `C:\Projects\output\portfolio-phase6\cv`; final production URL replacement and the downloadable CV update are still gated on the final release.
+
 Phase 6 supersedes the historical pricing and policy notes below. The ten approved independent NGN/USD starting rates, three primary packages and payment policies are centralized in `src/data/services.js`. The detailed rates and commercial terms use compact, keyboard-accessible disclosure controls. Monthly maintenance is explicitly recurring. See [Phase 6 release record](docs/phase-6-release.md) for deployment checks and outstanding release gates. Vercel remains the production fallback until the Cloudflare release is verified.
 
 `npm run build` creates the Vite `dist` output and then generates Cloudflare Pages security/cache headers and `release.json`. No server functions, runtime secrets or new dependencies are required. Inline structured-data scripts receive exact CSP hashes; inline styles are allowed for existing Motion animations. Preview deployments must be verified before publishing production.

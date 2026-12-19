@@ -192,16 +192,17 @@ export const projects = [
   {
     "title": "Delobie",
     "image": "/optimized/delobie-preview-1348.webp",
-    "description": "An event discovery and management platform under development at FocusGrid. Contributing to interface and product development as part of a professional team.",
+    "description": "A completed and deployed event discovery and management platform. Contributed to full-stack application and product development as a Full-Stack Developer at FocusGrid, working within the team.",
+    "live": "https://delobie.pages.dev/",
     "tech": [
       "React",
       "TypeScript"
     ],
     "category": "Full-Stack",
-    "status": "Pending",
+    "status": "Completed",
     "id": "delobie",
-    "role": "Collaborative development at FocusGrid",
-    "imageAlt": "Delobie event discovery dashboard, work in progress",
+    "role": "Full-Stack Developer at FocusGrid (team contribution)",
+    "imageAlt": "Delobie event discovery dashboard",
     "featured": false,
     "displayOrder": 17,
     "imageWidth": 1348,
@@ -215,12 +216,12 @@ export const projects = [
     "caseStudy": {
       "role": "Sole developer / Full-stack development",
       "problem": "People need a way to turn photos, videos and personal messages into a story they can share for a celebration or milestone.",
-      "solution": "Built template discovery, scene editing and local drafts, with creator accounts and persistent story management. Hosted media uploads remain gated pending activation review.",
-      "decision": "Used React and TypeScript for the editor, browser storage for device drafts, and Supabase for accounts and story persistence. Unlisted publishing is implemented separately from the gated media-upload pipeline; full production release acceptance remains to be confirmed.",
+      "solution": "Built template discovery, scene editing, local drafts, creator accounts, persistent story management, hosted image and video uploads, and shareable published stories.",
+      "decision": "Used React and TypeScript for the editor, browser storage for device drafts, Supabase for accounts and story persistence, and Cloudinary for hosted media workflows.",
       "responsibilities": "Sole developer responsible for template discovery, the scene editor, device-draft handling and integration with creator accounts and persistent stories.",
-      "functionality": "A searchable template gallery, scene editing, local drafts, story viewers, creator accounts and account story management. Hosted uploads are gated in production.",
+      "functionality": "A searchable template gallery, scene editing, local drafts, story viewers, creator accounts, account story management, image and video uploads, and public sharing.",
       "lessons": "A device draft and an account-owned story have different persistence and access requirements. Separate local storage from authenticated saves, protect ownership checks and handle stale revisions rather than silently overwriting another device's work.",
-      "outcomes": "The core application is completed and publicly deployed. Repository evidence covers accounts, stories and unlisted publishing; this portfolio does not assert that gated media uploads or end-to-end production publishing have passed release acceptance."
+      "outcomes": "Completed and publicly deployed. Allen confirmed hosted media uploads and sharing are fully enabled. No adoption totals or client results are claimed."
     },
     "description": "A storytelling application with a template gallery, scene editor, device drafts and creator accounts.",
     "tech": [
@@ -243,7 +244,7 @@ export const projects = [
     "imageWidth": 1349,
     "imageHeight": 687,
     "imageSrcSet": "/optimized/dearscene-preview-640.webp 640w, /optimized/dearscene-preview-1349.webp 1349w",
-    "releaseNote": "Core application completed and deployed. Hosted media uploads remain gated; account publishing depends on configured production services."
+    "releaseNote": "Completed and deployed, with hosted media uploads and sharing enabled."
   }
 ];
 

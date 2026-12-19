@@ -7,13 +7,15 @@
     "dev": "vite",
     "build": "vite build && node scripts/postbuild.mjs",
     "lint": "eslint .",
+    "test:contact": "node --test tests/contact.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@iconify/react": "^6.0.2",
     "framer-motion": "^12.38.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "sonner": "^2.0.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

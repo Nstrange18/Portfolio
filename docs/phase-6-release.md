@@ -1,5 +1,19 @@
 # Phase 6 release record
 
+## Brevo/Turnstile preview update (supersedes prior contact gates)
+
+Resumed from `f774f12`. The active contact integration is now `/api/contact` on Pages Functions with Brevo and server-side Turnstile. Formspree ownership/delivery is no longer a launch dependency; the previous endpoint remains documented solely for manual rollback. See `contact-operations.md` for bindings, data retention, rate limits, delivery states, rollback and manual acceptance.
+
+Allen confirmed FocusGrid is full-time, Delobie is completed/deployed with a Full-Stack Developer team contribution, and DearScene is fully completed including media uploads/sharing. Those website claims are updated accordingly. The approved portrait and supplied credential files were located in Downloads and incorporated; no appearance retouching or invented credential dates. The Programmify Best Overall Intern — Pulse House award has no visible date and is displayed without one.
+
+Latest2 CV review changes are prepared and rendered through installed Microsoft Word because LibreOffice is unavailable. The review draft retains Vercel until the final Pages production URL is verified. It corrects graduation/clearance, FocusGrid full-time/team contribution, the Delobie link and credential names/dates. Original source remains intact. Final PDF replacement is pending release acceptance.
+
+Current targeted results: lint/build pass, Functions compile, ten backend test cases pass using real in-memory SQLite with mocked Siteverify/Brevo, and 34 isolated UI assertions pass with five mocked submissions and zero real emails. Dependency audit reports zero known vulnerabilities. The new deployed endpoint returns 405 for GET and 422 for invalid empty JSON, confirming routing and required binding presence without sending email. The earlier 157 local/165 preview results below are historical evidence for unaffected checkpoint functionality, not a repeat run against the integration update. A consolidated regression is reserved for final production release.
+
+Updated Functions preview: https://2de6616a.strange-codes.pages.dev/ (stable alias https://phase6-preview.strange-codes.pages.dev/). Allen is to manually submit one controlled fictional enquiry and confirm both inbox receipts, template appearance and Reply-To. Production remains unchanged pending this confirmation and CV review. No personal browser sessions were opened or reused during this update.
+
+Follow-up: Allen's first manual attempt stopped before submission because the widget could not render. Isolated diagnosis found the async SDK rejecting `ready()`; the client now renders after script load and has the approved public key available in local development. No security checks were removed. The education block now uses aligned themed cards with separate institution, completion and pending-clearance information and a credential link. Sixteen isolated email-template layout checks pass, including long names at 320px; the one-page CV review PDF and DOCX are rendered and verified, with Vercel retained pending final production URL substitution. These follow-up changes are deployed in the next preview checkpoint.
+
 ## Preserved development
 
 - Phase 4 checkpoint: `196a8303957af2c5084aa6cddbed00895283f85d`.

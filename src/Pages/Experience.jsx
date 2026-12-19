@@ -1,4 +1,5 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
+import { Icon } from "../components/Icon";
 
 const Experience = () => {
   const reduceMotion = useReducedMotion();
@@ -8,8 +9,8 @@ const Experience = () => {
       role: "Full-Stack Developer",
       company: "FocusGrid",
       duration: "August 2026 - Present",
-      employment: "Six-month contract",
-      description: "Contribute to Delobie as a full-stack developer within the FocusGrid team, working on application interfaces and product development.",
+      employment: "Full-time",
+      description: "Contributed to the completed and deployed Delobie platform as a Full-Stack Developer within the FocusGrid team, working on application interfaces and product development.",
     },
     {
       id: 2,
@@ -28,8 +29,8 @@ const Experience = () => {
     },
   ];
   const education = [
-    { title: "B.Sc. Computer Science", institution: "University of Nigeria, Nsukka", date: "Academic work and final-year defence completed; formal graduation and clearance pending" },
-    { title: "Computer Programming Coursework", institution: "Aptech Education Center", date: "Completed 2022" },
+    { title: "B.Sc. Computer Science", institution: "University of Nigeria, Nsukka", type: "University study", status: "Academic work complete", detail: "Final-year defence completed. Formal graduation and clearance are pending." },
+    { title: "Computer Programming Coursework", institution: "Aptech Education Center", type: "Professional coursework", status: "Completed 2022", detail: "Computer programming coursework completed at Aptech Education Center." },
   ];
 
   return (
@@ -75,12 +76,11 @@ const Experience = () => {
             </Motion.div>
           ))}
         </div>
-        <div className="mt-16 border-t border-border pt-10">
-          <h3 className="text-2xl font-semibold tracking-tight text-foreground">Education & training</h3>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {education.map((item) => <div key={item.title}><h4 className="font-medium text-muted">{item.title}</h4><p className="mt-2 text-sm text-muted">{item.institution}</p><p className="mt-2 text-sm text-muted">{item.date}</p></div>)}
+        <div id="education" className="education-section">
+          <div className="education-heading"><h3>Education & training</h3><a href="#credentials">View credentials <Icon icon="tabler:arrow-up-right" className="h-4 w-4" /></a></div>
+          <div className="education-grid">
+            {education.map((item) => <article className="education-card" key={item.title}><p className="education-type">{item.type}</p><h4>{item.title}</h4><p className="education-institution">{item.institution}</p><div className="education-status"><p>{item.status}</p><p>{item.detail}</p></div></article>)}
           </div>
-          <p className="mt-6 text-sm leading-7 text-muted">Additional training: Blockchain UNN Full Stack Bootcamp (2025); SoloLearn HTML, CSS and JavaScript certificates.</p>
         </div>
       </div>
     </section>
