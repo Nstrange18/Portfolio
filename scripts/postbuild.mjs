@@ -39,6 +39,9 @@ writeFileSync('dist/_headers', `/*
 /release.json
   Cache-Control: no-cache
 
+/favicon.ico
+  Cache-Control: no-cache
+
 /Nwuba_Allen_Full_Stack_Developer_CV.pdf
   Cache-Control: no-cache
 `);
