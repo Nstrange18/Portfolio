@@ -10,6 +10,8 @@ export const motionSettings = {
   entrance: 12,
   magneticDistance: 6,
   tiltLimit: 2.5,
+  stagger: 0.04,
+  staggerLimit: 0.12,
 };
 
 export const motionTokens = {

@@ -1,15 +1,13 @@
 import { useState } from "react";
-import { motion as Motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { featuredProjects, otherProjects } from "../data/projects";
 import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedProject from "../components/FeaturedProject";
 import SelectionIndicator from "../components/SelectionIndicator";
-import { motionSettings } from "../lib/motion";
+import MasonryProjects from "../components/MasonryProjects";
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("All");
-  const reduceMotion = useReducedMotion();
 
 
   const filters = ["All", "Full-Stack", "Front-End", "Completed", "Pending"];
@@ -55,26 +53,7 @@ const Projects = () => {
         </div>
 
         <p className="mt-5 text-sm text-muted" role="status">{filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"} in this collection</p>
-        <Motion.div
-          layout={!reduceMotion}
-          className="secondary-projects mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {filteredProjects.length === 0 && <p className="py-8 text-sm text-muted">No projects in this collection match this filter.</p>}
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <Motion.div
-                key={project.id}
-                layout={!reduceMotion}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduceMotion ? 0 : motionSettings.settle, ease: motionSettings.ease }}
-              >
-                <ProjectCard {...project} />
-              </Motion.div>
-            ))}
-          </AnimatePresence>
-        </Motion.div>
+        <MasonryProjects items={filteredProjects} renderItem={project => <ProjectCard {...project} />} />
       </div>
     </section>
   );

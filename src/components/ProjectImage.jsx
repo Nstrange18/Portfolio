@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 /** Only show a skeleton while an actual image request is outstanding. */
-export default function ProjectImage({ src, srcSet, sizes, alt, width, height, className = "", loading = "lazy", fetchPriority }) {
+export default function ProjectImage({ src, srcSet, sizes, alt, width, height, className = "", loading = "lazy", fetchPriority, reveal = false }) {
   const [failedSource, setFailedSource] = useState(null);
   const [loadedSource, setLoadedSource] = useState(null);
   const failed = !src || failedSource === src;
@@ -14,6 +14,7 @@ export default function ProjectImage({ src, srcSet, sizes, alt, width, height, c
         // Cached requests can finish before onLoad is attached. No artificial wait.
         if (node?.complete && node.naturalWidth > 0 && loadedSource !== src) setLoadedSource(src);
       }} src={src} srcSet={srcSet} sizes={sizes} alt={alt} width={width} height={height} loading={loading} fetchPriority={fetchPriority} decoding="async" onLoad={() => setLoadedSource(src)} onError={() => setFailedSource(src)} />
+      {reveal && <span className="image-curtain" aria-hidden="true" />}
     </>}
   </div>;
 }

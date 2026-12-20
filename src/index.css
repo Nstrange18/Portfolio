@@ -358,7 +358,7 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (min-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; } }
 
-.theme-toggle[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.theme-toggle[data-theme="light"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
 
 /* Phase 6: compact supporting detail, without changing the approved composition. */
 .client-section { padding-block: 56px; }

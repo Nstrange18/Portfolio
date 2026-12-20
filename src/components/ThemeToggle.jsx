@@ -18,7 +18,8 @@ export default function ThemeToggle() {
     }
   };
 
-  return <Motion.button ref={scope} type="button" className="theme-toggle" aria-label="Light theme" aria-pressed={theme === "light"} onClick={toggle}>
-    <span aria-hidden="true">Light</span><span className="sr-only"> theme</span>
+  const target = theme === "light" ? "Dark" : "Light";
+  return <Motion.button ref={scope} type="button" className="theme-toggle" data-theme={theme} aria-label={`Switch to ${target.toLowerCase()} theme`} onClick={toggle}>
+    <span aria-hidden="true">{target}</span>
   </Motion.button>;
 }

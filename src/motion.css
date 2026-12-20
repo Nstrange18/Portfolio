@@ -20,6 +20,50 @@
 :is(.action-link, .project-links a, .education-heading a):is(:hover, :focus-visible) :is(.cta-arrow, svg) { transform: translate(2px, -2px); }
 .hero-actions .action-secondary:is(:hover, :focus-visible) svg { transform: translate(2px, 2px); }
 .project-screenshot { width: 100%; min-width: 0; transform-origin: center; }
+.masked-heading { display: block; }
+.reading-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-accent); transform-origin: left; pointer-events: none; }
+.image-curtain { position: absolute; inset: 0; background: var(--color-surface); opacity: .3; transform-origin: right; pointer-events: none; }
+.image-frame[data-loaded="true"] .image-curtain { animation: curtain-reveal var(--motion-reveal) var(--motion-ease) both; }
+@keyframes curtain-reveal { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.featured-grid { align-items: start; }
+.secondary-card { height: auto; padding: 24px; overflow: hidden; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); transition: transform var(--motion-quick) var(--motion-ease), border-color var(--motion-quick) var(--motion-ease); }
+.secondary-card:focus-within { border-color: var(--color-control-border); }
+.secondary-copy { padding-top: 20px; min-width: 0; }
+.secondary-status { display: flex; align-items: center; gap: 7px; font-size: .75rem; color: var(--color-warning); }
+.secondary-status[data-status="Completed"] { color: var(--color-success); }
+.secondary-status::before { content: ""; width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: currentColor; }
+.secondary-copy h3 { margin-top: 10px; font-weight: 600; letter-spacing: -.025em; }
+.secondary-description { margin-top: 14px; font-size: .875rem; color: var(--color-muted); }
+.secondary-role { margin-top: 16px; color: var(--color-muted); font-size: .75rem; }
+.secondary-role > span { display: block; margin-bottom: 4px; font-size: .6875rem; color: var(--color-foreground); }
+.secondary-tags { gap: 6px; margin-top: 18px; }
+.secondary-tags li { padding: 3px 8px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-background); font-size: .6875rem; }
+.secondary-actions { margin-top: 16px; gap: 4px 20px; }
+.secondary-card .image-frame { background: var(--color-background); }
+.secondary-card .image-frame > img { transition: opacity var(--motion-settle) var(--motion-ease), transform var(--motion-settle) var(--motion-ease); }
+.secondary-card > .project-case-study { margin: 20px -24px -24px; }
+.secondary-card > .project-case-study summary:focus-visible { outline-offset: -4px; }
+.secondary-card > .project-case-study dl { grid-template-columns: 1fr; }
+.masonry-projects { --masonry-columns: 1; --masonry-gap: 24px; position: relative; display: grid; grid-template-columns: repeat(var(--masonry-columns), minmax(0,1fr)); gap: var(--masonry-gap); align-items: start; }
+.masonry-enhanced { display: block; }
+.masonry-enhanced[data-reflow="true"] { transition: height var(--motion-settle) var(--motion-ease); }
+.masonry-item { min-width: 0; }
+.masonry-enhanced[data-reflow="true"] > .masonry-item { transition: transform var(--motion-settle) var(--motion-ease); }
+@media(min-width:768px) { .masonry-projects { --masonry-columns: 2; } }
+@media(min-width:1280px) { .masonry-projects { --masonry-columns: 3; } }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .secondary-card:hover { transform: translateY(-3px); border-color: var(--color-control-border); }
+  .secondary-card:hover .image-frame > img { transform: scale(1.025); }
+}
+.animated-price, .price-window { display: inline-grid; max-width: 100%; vertical-align: bottom; }
+.price-window { position: relative; overflow: clip; }
+.price-window > span { grid-area: 1/1; }
+.project-links a, .footer-main nav a, .desktop-nav .nav-link { text-decoration: none; }
+.project-links a, .footer-main nav a { position: relative; }
+.project-links a::after, .footer-main nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--motion-quick) var(--motion-ease); pointer-events: none; }
+.project-links a:is(:hover,:focus-visible)::after, .footer-main nav a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+.desktop-nav .nav-link:not([aria-current])::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-quick) var(--motion-ease); }
+.desktop-nav .nav-link:not([aria-current]):is(:hover,:focus-visible)::after { transform: scaleX(1); }
 .image-frame { position: relative; overflow: hidden; aspect-ratio: var(--image-ratio); }
 .image-frame > img { display: block; width: 100%; height: 100%; object-fit: inherit; border-radius: inherit; opacity: 0; transition: opacity var(--motion-settle) var(--motion-ease); }
 .image-frame[data-loaded="true"] > img { opacity: 1; }
@@ -46,6 +90,9 @@
   :is(.faq-list details, .project-case-study, .credential)[open]::details-content { block-size: auto; opacity: 1; }
 }
 .faq-list summary svg, .project-case-study summary svg { transition: transform var(--motion-settle) var(--motion-ease); }
+.faq-list details[open] summary svg, .project-case-study[open] summary svg { transform: none; }
+.disclosure-vertical { transform-origin: center; transition: transform var(--motion-settle) var(--motion-ease); }
+details[open] > summary .disclosure-vertical { transform: scaleY(0); }
 .enquiry-result { animation: feedback-enter var(--motion-settle) var(--motion-ease) both; }
 .submit-enquiry { position: relative; overflow: hidden; }
 .submit-label { transition: transform var(--motion-settle) var(--motion-ease); }
@@ -66,6 +113,7 @@
   .image-skeleton::after, .submit-enquiry[data-submitting="true"] .submit-progress { animation: none; }
   .submit-enquiry[data-submitting="true"] .submit-progress { transform: none; opacity: .5; }
   .result-success-mark::before, .result-success-mark::after, .enquiry-result { animation: none; }
+  .image-frame[data-loaded="true"] .image-curtain { animation: none; transform: scaleX(0); }
   :is(.action-link, .project-links a, .education-heading a):is(:hover, :focus-visible) svg,
   .hero-actions .action-secondary:is(:hover, :focus-visible) svg { transform: none; }
 }

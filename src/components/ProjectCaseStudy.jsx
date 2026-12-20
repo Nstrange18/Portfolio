@@ -1,4 +1,4 @@
-import { Icon } from "./Icon";
+import DisclosureIcon from "./DisclosureIcon";
 
 export default function ProjectCaseStudy({ title, caseStudy, audience, role }) {
   const sections = [
@@ -12,7 +12,7 @@ export default function ProjectCaseStudy({ title, caseStudy, audience, role }) {
     ["Verified project outcomes", caseStudy.outcomes],
   ].filter(([, value]) => Boolean(value));
   return <details className="project-case-study group">
-    <summary><span>{title} case study</span><Icon icon="tabler:plus" className="transition-transform group-open:rotate-45" aria-hidden="true" /></summary>
+    <summary><span>{title} case study</span><DisclosureIcon /></summary>
     <dl>{sections.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
   </details>;
 }

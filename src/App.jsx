@@ -15,6 +15,7 @@ import Toaster from "./components/ui/sonner";
 import Credentials from "./Pages/Credentials";
 import { motionSettings, motionTokens } from "./lib/motion";
 import './motion.css';
+import './credentials.css';
 import './App.css'
 
 
