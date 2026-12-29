@@ -1,73 +1,92 @@
-# Strange Codes portfolio
+# Strange Codes — freelance developer portfolio
 
-Allen Nwuba's React portfolio, undergoing a phased transition into a freelance development website. Production: [strange-codes.vercel.app](https://strange-codes.vercel.app).
+**Your idea. My code. Real solutions.**
 
-## Current release status: Phase 6
+A professional portfolio and freelance services website by Allen Nwuba, built to help prospective clients explore services, evaluate real project work and submit structured enquiries.
 
-The current preview contact flow uses a Cloudflare Pages Function at `/api/contact`, Brevo transactional email, server-verified Turnstile and separate D1 security stores for preview and production. See [contact operations](docs/contact-operations.md). Formspree is retained only as a documented manual rollback. Never send through both providers. `npm run test:contact` runs isolated backend tests with mocked network responses; manual inbox confirmation is required before production release.
+[Visit the portfolio](https://strange-codes.pages.dev/) · [Explore projects](https://strange-codes.pages.dev/#projects) · [Contact](https://strange-codes.pages.dev/#contact)
 
-The approved professional portrait, five supplied credential previews, completed Delobie entry and full-time FocusGrid role are included in this preview update. DearScene's completed media/sharing status is confirmed by Allen. The Latest2 CV review draft is maintained under `C:\Projects\output\portfolio-phase6\cv`; final production URL replacement and the downloadable CV update are still gated on the final release.
+[![Strange Codes — portfolio and services](public/brand/strange-codes-social-v2.png)](https://strange-codes.pages.dev/)
 
-Phase 6 supersedes the historical pricing and policy notes below. The ten approved independent NGN/USD starting rates, three primary packages and payment policies are centralized in `src/data/services.js`. The detailed rates and commercial terms use compact, keyboard-accessible disclosure controls. Monthly maintenance is explicitly recurring. See [Phase 6 release record](docs/phase-6-release.md) for deployment checks and outstanding release gates. Vercel remains the production fallback until the Cloudflare release is verified.
+## What the site offers
 
-`npm run build` creates the Vite `dist` output and then generates Cloudflare Pages security/cache headers and `release.json`. No server functions, runtime secrets or new dependencies are required. Inline structured-data scripts receive exact CSP hashes; inline styles are allowed for existing Motion animations. Preview deployments must be verified before publishing production.
+- Project showcases and case studies with clear roles, technologies, status and public links.
+- Service descriptions, pricing in NGN and USD, and a structured client enquiry process.
+- Responsive layouts, keyboard-friendly controls, reduced-motion support and persistent theme switching.
+- Forest & Copper and Sandstone & Rust visual themes, locally hosted fonts and social sharing metadata.
+- A downloadable résumé and professional contact links.
 
-## Stack and commands
+## Technology
 
-React 19, Vite 7, Tailwind CSS 4, Framer Motion and Iconify. This is a single-page application with section anchors; there is no routing library or application backend in this repository.
+| Layer | Tools |
+| --- | --- |
+| Frontend | React 19, Vite 7, Tailwind CSS 4 |
+| UI | Framer Motion, Iconify, Sonner |
+| Backend | Cloudflare Pages Functions |
+| Enquiry protection | Cloudflare Turnstile, D1 |
+| Email | Brevo transactional email |
+| Hosting | Cloudflare Pages |
 
-Use Node 22.13 or newer within the 22.x line and npm 10. From the repository root:
+## Architecture
 
-```sh
-npm ci
-npm run dev
-npm run lint
-npm run build
-node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5187
+```mermaid
+flowchart LR
+  A[Visitor] --> B[React portfolio]
+  B --> C["POST /api/contact"]
+  C --> D[Server validation]
+  D --> E[Turnstile verification and D1 safeguards]
+  E --> F[Brevo email API]
+  F --> G[Persist outcome and return feedback]
 ```
 
-The default development address is `http://localhost:5173`. Preview serves the most recent production build at `http://127.0.0.1:5187`. There is currently no dedicated unit-test or TypeScript-check script.
+The contact endpoint validates input, limits abuse, verifies the security token and protects against duplicate submissions. It distinguishes provider acceptance from actual inbox delivery and returns appropriate feedback for unsuccessful or uncertain outcomes. See [contact operations](docs/contact-operations.md) for configuration and delivery semantics.
 
-## Structure
+## Run locally
 
-- `src/Pages/`: Hero, Projects, About, Experience and Contact sections.
-- `src/components/`: Navigation, featured projects, project cards, resilient images and footer.
-- `src/data/projects.js`: Public project records and featured display order. Each record has a stable ID, title, description, category, status, role, stack, accessible screenshot metadata, public demo, optional public source URL, display order and optional case study/release notes.
-- `src/index.css`: Tailwind semantic color, typography, spacing, radius and focus tokens; keyboard and reduced-motion foundations.
-- `public/optimized/`: Responsive WebP variants and an interim portrait favicon. Original assets remain preserved in `public/`.
+Use Node.js 22.13 or newer within the 22.x line and npm 10.
 
-## Content and release boundaries
+```sh
+git clone https://github.com/Nstrange18/Portfolio.git
+cd Portfolio
+npm ci
+npm run dev
+```
 
-Featured order: VowLink, DearScene, CampusAid. Keep live-product status separate from active development, and distinguish implemented features from production activation gates. Only include public, intended source-code links. Never include private client implementation details or credentials in project data.
+Open the local URL printed by Vite (normally `http://localhost:5173`). The static frontend can be developed independently. For end-to-end contact functionality, follow the Pages Functions setup and bindings in [contact operations](docs/contact-operations.md). Keep provider secrets server-side; use isolated development data and mocked integrations for routine checks.
 
-The existing contact form posts directly to Formspree. Receipt and inbox delivery require a separately authorized end-to-end check; a successful site build does not verify delivery. Do not submit real messages as part of routine browser checks.
+## Validation
 
-The CV PDF is a separately maintained artifact. Phase 2 preserves it byte-for-byte; its education wording requires review against the website's pending formal graduation wording.
+```sh
+npm run lint
+npm run test:contact
+npm run build
+npm run preview
+```
 
-No approved Strange Codes logo was available for Phase 2. The small portrait favicon is temporary until an approved brand asset is supplied. No production deployment is part of the local foundations work.
+Contact tests use mocked provider responses. A passing build or accepted provider request is not proof of inbox delivery.
 
-## Phase 3 brand and composition
+## Repository guide
 
-Strange Codes is Allen Nwuba's personal freelance brand. The current wordmark is temporary typography, pending an approved logo. The palette uses charcoal `#111827`, slate `#1F2937`, off-white `#F9FAFB`, cyan `#06B6D4` and supporting gray `#D1D5DB`. Typography prefers Inter and JetBrains Mono with local system fallbacks; no remote font request or font dependency is introduced.
+| Path | Purpose |
+| --- | --- |
+| `src/Pages/` | Portfolio sections |
+| `src/components/` | Shared interface components |
+| `src/data/projects.js` | Public project records and case studies |
+| `src/data/services.js` | Services and commercial configuration |
+| `src/index.css` | Theme tokens and shared styles |
+| `functions/api/contact.js` | Server-side enquiry endpoint |
+| `public/` | Optimized media, fonts and branding |
+| `tests/` | Contact regression tests |
+| `docs/` | Development and operational records |
 
-`Brand`, `ActionLink`, `SectionHeading` and `ProjectCaseStudy` provide small shared presentation primitives. Sections remain composed explicitly in `src/App.jsx`; future sections can be inserted there and added to the navigation only once they exist. Project content remains separate from presentation in `src/data/projects.js`.
+## Deployment and development history
 
-`Icon` wraps the existing Iconify renderer with the nine official Tabler drawings bundled in `src/data/tabler-icons.json`; production icons require no external API request. Add any future icon to that local registry. The upstream MIT license is preserved in `public/licenses/tabler-icons-LICENSE.txt`.
+The canonical public site is [strange-codes.pages.dev](https://strange-codes.pages.dev/). Deploy the Vite build output to Cloudflare Pages with the repository's Pages Functions and required bindings configured. Review [contact operations](docs/contact-operations.md) before changing provider or deployment settings.
 
-Start a project actions link to the contact section. Phase 4 adds services, quotations, workflow and structured enquiries as documented below. FAQ content remains outside the current implementation. No new backend, authentication, analytics or hosting integration is included. The static Vite output remains portable; future Cloudflare Pages hosting is a candidate, with no platform resources or subdomain configured.
+Past implementation checkpoints are preserved in the [historical README](docs/readme-development-history.md) and the [Phase 6 release record](docs/phase-6-release.md). They are historical records rather than current configuration instructions.
 
-## Phase 4 services and enquiry flow
+## Connect
 
-`Services`, `Pricing` and `Process` extend the approved brand without changing the existing hero, professional history or CV artifact. Six service records and three quotation packages live in `src/data/services.js`. NGN and USD amounts are intentionally null until approved. Numeric starting prices are supported by the shared formatter. See `docs/phase-4-pricing-proposal.md` for a review-only proposal; it is not imported into the website.
+[Allen Nwuba on GitHub](https://github.com/Nstrange18) · [LinkedIn](https://www.linkedin.com/in/allen-nwuba-96941230b/) · [X](https://x.com/Strangers174303)
 
-Service/pricing links use `EnquiryLink` and shared App state to preselect the contact service while keeping the normal `#contact` anchor. The form retains the existing public Formspree endpoint, adds accessible validation, persistent feedback, duplicate-request prevention, a 20-second timeout, rate-limit messaging and the supported `_gotcha` honeypot. It never claims inbox delivery from HTTP acceptance. Routine QA intercepts all submissions; live delivery and account-level spam settings remain unverified.
-
-Phase 4 used a fixed dark presentation; Phase 5 adds the persistent theme control described below. Static Vite output remains suitable for a later Cloudflare Pages evaluation. The current public portfolio remains https://strange-codes.vercel.app. Phase 5, hosting migration and release actions require separate approval.
-
-## Phase 5 identity and launch readiness
-
-The default Forest & Copper theme and optional Sandstone & Rust theme share semantic tokens in `src/index.css`. `public/theme-init.js` applies a valid saved choice before CSS paints; first-time visitors start dark. `ThemeToggle` stores only the theme preference and remains usable when browser storage is unavailable. Manrope headings, DM Sans body text and IBM Plex Mono technical details are self-hosted under `public/fonts/`, with OFL licences in `public/licenses/`. Screenshot and portrait colours are preserved.
-
-The FAQ uses native details/summary controls and neutral wording for policies awaiting agreement. Public pricing remains quote-only. `docs/phase-5-commercial-proposal.md` is review-only, and `docs/phase-5-contact-verification.md` contains the fictional test that must not be sent until its destination is confirmed and Allen authorizes it.
-
-SEO now includes Person/WebSite structured data, Open Graph/Twitter metadata, a locally generated social image, portrait-based icons, robots.txt and a one-URL sitemap. All production URL references retain the current Vercel address; no new canonical URL is introduced. Social assets are local release changes and are not available at the production URL until separately deployed. See `docs/phase-5-cloudflare-readiness.md` for build settings, routing, contact limitations and the later release sequence. No Cloudflare resource or deployment is part of Phase 5.
+**Strange Codes — available for freelance projects and remote collaborations.**
